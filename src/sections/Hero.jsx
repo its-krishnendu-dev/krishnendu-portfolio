@@ -1,39 +1,46 @@
 import { ArrowUpRight, Download } from "lucide-react";
-import { Github, Linkedin } from "lucide-brands";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 function Hero() {
   return (
-    <section id="home" className="container py-24 md:py-32">
-      <div className="grid items-center gap-16 md:grid-cols-[1.5fr_1fr]">
+    <section
+      id="home"
+      className="container scroll-mt-20 py-16 sm:py-20 md:py-28 lg:py-32"
+    >
+      <div className="grid items-center gap-12 md:grid-cols-[1.5fr_1fr] md:gap-10 lg:gap-16">
         {/* Introduction */}
-        <div>
-          <div className="mb-8 flex items-center gap-3">
-            <span className="h-2 w-2 rounded-full bg-green-500" />
+        <div className="min-w-0">
+          {/* Availability */}
+          <div className="mb-6 flex items-center gap-3 sm:mb-8">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-green-500" />
 
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs text-neutral-500 sm:text-sm dark:text-neutral-400">
               Available for opportunities
             </p>
           </div>
 
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+          {/* Role */}
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-neutral-500 sm:mb-5 sm:text-sm dark:text-neutral-400">
             Frontend Developer
           </p>
 
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+          {/* Main heading */}
+          <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             Building thoughtful digital experiences.
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-neutral-600 dark:text-neutral-400 md:text-lg">
+          {/* Description */}
+          <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600 sm:mt-6 sm:text-base sm:leading-8 md:text-lg dark:text-neutral-400">
             I'm Krishnendu Guria, a frontend-focused MERN stack developer. I
             build responsive websites and web applications with clean interfaces
             and practical functionality.
           </p>
 
           {/* Action buttons */}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-opacity hover:opacity-80"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-opacity hover:opacity-80 sm:px-6"
               style={{
                 backgroundColor: "var(--foreground)",
                 color: "var(--background)",
@@ -46,7 +53,7 @@ function Hero() {
             <a
               href="/resume.pdf"
               download
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-6 py-3 text-sm font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-neutral-300 px-5 py-3 text-sm font-medium transition-colors hover:bg-neutral-100 sm:px-6 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
               Resume
               <Download size={16} />
@@ -54,7 +61,7 @@ function Hero() {
           </div>
 
           {/* Social links */}
-          <div className="mt-10 flex items-center gap-5">
+          <div className="mt-8 flex items-center gap-5 sm:mt-10">
             <a
               href="https://github.com/its-krishnendu-dev"
               target="_blank"
@@ -62,7 +69,7 @@ function Hero() {
               aria-label="GitHub profile"
               className="text-neutral-500 transition-colors hover:text-neutral-900 dark:hover:text-white"
             >
-              <Github size={21} strokeWidth={1.7} />
+              <FaGithub size={21} strokeWidth={1.7} />
             </a>
 
             <a
@@ -72,7 +79,7 @@ function Hero() {
               aria-label="LinkedIn profile"
               className="text-neutral-500 transition-colors hover:text-neutral-900 dark:hover:text-white"
             >
-              <Linkedin size={21} strokeWidth={1.7} />
+              <FaLinkedin size={21} strokeWidth={1.7} />
             </a>
           </div>
         </div>
@@ -80,15 +87,15 @@ function Hero() {
         {/* Profile image placeholder */}
         <div className="flex justify-center md:justify-end">
           <div
-            className="flex aspect-4/5 w-full max-w-[320px] items-center justify-center border border-neutral-200 dark:border-neutral-800"
+            className="flex aspect-4/5 w-full max-w-65 items-center justify-center border border-neutral-200 sm:max-w-75 md:max-w-70 lg:max-w-[320px] dark:border-neutral-800"
             style={{ backgroundColor: "var(--surface)" }}
           >
             <div className="text-center">
-              <p className="text-7xl font-semibold tracking-tighter text-neutral-300 dark:text-neutral-700">
+              <p className="text-6xl font-semibold tracking-tighter text-neutral-300 sm:text-7xl dark:text-neutral-700">
                 KG
               </p>
 
-              <p className="mt-4 text-xs uppercase tracking-[0.2em] text-neutral-500">
+              <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-neutral-500 sm:text-xs">
                 Krishnendu Guria
               </p>
             </div>

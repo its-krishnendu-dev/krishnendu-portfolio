@@ -1,47 +1,53 @@
-
 import education from "../data/education";
 import { ArrowUpRight } from "lucide-react";
 
 function Education() {
   return (
-    <section id="education" className="container py-20 md:py-28">
-      <div className="mb-12">
+    <section
+      id="education"
+      className="container scroll-mt-20 py-16 sm:py-20 md:py-28"
+    >
+      {/* Section heading */}
+      <div className="mb-8 sm:mb-10 md:mb-12">
         <p
-          className="mb-3 text-sm font-medium uppercase tracking-[0.2em]"
+          className="mb-3 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm"
           style={{ color: "var(--muted)" }}
         >
           Education
         </p>
 
-        <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
+        <h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
           Academic background.
         </h2>
       </div>
 
-      <div className="space-y-4">
-        {education.map((item, index) => (
+      {/* Education list */}
+      <div className="space-y-3 sm:space-y-4">
+        {education.map((item) => (
           <article
             key={item.degree}
-            className="grid gap-4 rounded-2xl border p-6 md:grid-cols-[140px_1fr] md:p-8"
+            className="grid min-w-0 gap-4 rounded-2xl border p-4 sm:p-6 md:grid-cols-[120px_1fr] md:gap-8 md:p-8 lg:grid-cols-[140px_1fr]"
             style={{
               borderColor: "var(--border)",
               backgroundColor: "var(--surface)",
             }}
           >
+            {/* Year */}
             <p
-              className="text-sm font-medium"
+              className="text-xs font-medium sm:text-sm"
               style={{ color: "var(--muted)" }}
             >
               {item.year}
             </p>
 
-            <div>
-              <h3 className="text-lg font-semibold md:text-xl">
+            {/* Education details */}
+            <div className="min-w-0">
+              <h3 className="wrap-break-word text-base font-semibold sm:text-lg md:text-xl">
                 {item.degree}
               </h3>
 
               <p
-                className="mt-2 text-sm"
+                className="mt-2 wrap-break-word text-sm leading-6 sm:text-base"
                 style={{ color: "var(--muted)" }}
               >
                 {item.institution}
@@ -59,7 +65,7 @@ function Education() {
                   href={item.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
+                  className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-60 sm:text-sm"
                 >
                   University Website
                   <ArrowUpRight size={16} />

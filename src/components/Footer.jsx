@@ -12,26 +12,28 @@ function Footer() {
     >
       <div className="container">
         {/* Main Footer */}
-        <div className="grid gap-12 py-14 md:grid-cols-2 md:py-16">
+        <div className="grid gap-10 py-10 sm:gap-12 sm:py-14 md:grid-cols-2 md:py-16">
           {/* Brand and Introduction */}
-          <div>
+          <div className="min-w-0">
             <a
               href="#home"
               className="inline-flex items-center gap-3"
               aria-label="Back to homepage"
             >
-              <div
-                className="flex size-11 items-center justify-center rounded-xl border text-sm font-semibold tracking-tight"
+              <img
+                src="/images/portfolio-logo.png"
+                alt="KG logo"
+                className="size-10 shrink-0 rounded-xl border object-contain sm:size-11"
                 style={{
                   borderColor: "var(--border)",
                   backgroundColor: "var(--surface)",
                 }}
-              >
-                KG
-              </div>
+              />
 
-              <div>
-                <h3 className="text-base font-semibold">Krishnendu Guria</h3>
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold sm:text-base">
+                  Krishnendu Guria
+                </h3>
 
                 <p className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
                   Frontend Developer
@@ -48,20 +50,21 @@ function Footer() {
             </p>
 
             <a
-  href="mailto:krishnenduguria2206@gmail.com"
-  className="mt-5 inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
->
-  <Mail size={16} />
-  Get in touch
-  <ArrowUpRight size={15} />
-</a>
+              href="mailto:krishnenduguria2206@gmail.com"
+              className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
+            >
+              <Mail size={16} />
+              Get in touch
+              <ArrowUpRight size={15} />
+            </a>
           </div>
 
           {/* Navigation and Social Links */}
-          <div className="grid grid-cols-2 gap-8 sm:justify-items-end">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 md:justify-items-end">
+            {/* Navigation */}
             <div>
               <h4
-                className="mb-5 text-xs font-semibold uppercase tracking-[0.15em]"
+                className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] sm:mb-5"
                 style={{ color: "var(--muted)" }}
               >
                 Navigation
@@ -115,9 +118,10 @@ function Footer() {
               </ul>
             </div>
 
+            {/* Connect */}
             <div>
               <h4
-                className="mb-5 text-xs font-semibold uppercase tracking-[0.15em]"
+                className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] sm:mb-5"
                 style={{ color: "var(--muted)" }}
               >
                 Connect
@@ -139,7 +143,7 @@ function Footer() {
 
                 <li>
                   <a
-                    href="YOUR_LINKEDIN_PROFILE_URL"
+                    href="https://www.linkedin.com/in/krishnendu-guria-8aa9ab33a/"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
@@ -156,27 +160,21 @@ function Footer() {
 
         {/* Bottom Footer */}
         <div
-          className="flex flex-col items-start justify-between gap-4 border-t py-6 sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-4 border-t py-5 sm:flex-row sm:items-center sm:py-6"
           style={{ borderColor: "var(--border)" }}
         >
-          <p className="text-xs" style={{ color: "var(--muted)" }}>
+          <p className="text-xs leading-6" style={{ color: "var(--muted)" }}>
             © {new Date().getFullYear()} Krishnendu Guria. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-5">
-            <p className="text-xs" style={{ color: "var(--muted)" }}>
-              React · Tailwind CSS
-            </p>
-
-            <a
-              href="#home"
-              aria-label="Back to top"
-              className="flex size-9 items-center justify-center rounded-full border transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
-              style={{ borderColor: "var(--border)" }}
-            >
-              <ArrowUp size={16} />
-            </a>
-          </div>
+          <a
+            href="#home"
+            aria-label="Back to top"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            style={{ borderColor: "var(--border)" }}
+          >
+            <ArrowUp size={16} />
+          </a>
         </div>
       </div>
     </footer>

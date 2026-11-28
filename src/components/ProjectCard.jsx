@@ -3,44 +3,47 @@ import { ArrowUpRight, ExternalLink } from "lucide-react";
 function ProjectCard({ project }) {
   return (
     <article
-      className="group flex h-full flex-col rounded-2xl border p-6 transition-colors md:p-8"
+      className="group flex h-full min-w-0 flex-col rounded-2xl border p-4 transition-colors sm:p-6 md:p-8"
       style={{
         borderColor: "var(--border)",
         backgroundColor: "var(--surface)",
       }}
     >
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div>
+      {/* Project heading */}
+      <div className="mb-5 flex items-start justify-between gap-3 sm:mb-6 sm:gap-4">
+        <div className="min-w-0">
           <p
-            className="mb-3 text-xs font-medium uppercase tracking-[0.15em]"
+            className="mb-3 text-[10px] font-medium uppercase tracking-[0.15em] sm:text-xs"
             style={{ color: "var(--muted)" }}
           >
             {project.category}
           </p>
 
-          <h3 className="text-2xl font-semibold tracking-tight">
+          <h3 className="wrap-break-word text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
             {project.title}
           </h3>
         </div>
 
         <ArrowUpRight
-          size={22}
-          className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+          size={20}
+          className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 sm:size-5.5"
         />
       </div>
 
+      {/* Project description */}
       <p
-        className="mb-6 flex-1 text-sm leading-7"
+        className="mb-5 flex-1 text-sm leading-7 sm:mb-6"
         style={{ color: "var(--muted)" }}
       >
         {project.description}
       </p>
 
-      <div className="mb-8 flex flex-wrap gap-2">
+      {/* Technologies */}
+      <div className="mb-6 flex flex-wrap gap-2 sm:mb-8">
         {project.technologies.map((technology) => (
           <span
             key={technology}
-            className="rounded-full border px-3 py-1.5 text-xs"
+            className="rounded-full border px-2.5 py-1.5 text-[11px] sm:px-3 sm:text-xs"
             style={{
               borderColor: "var(--border)",
               color: "var(--muted)",
@@ -51,8 +54,9 @@ function ProjectCard({ project }) {
         ))}
       </div>
 
+      {/* Project links */}
       <div
-        className="flex flex-wrap items-center gap-5 border-t pt-5"
+        className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t pt-4 sm:pt-5"
         style={{ borderColor: "var(--border)" }}
       >
         {project.liveLink && (
@@ -60,7 +64,7 @@ function ProjectCard({ project }) {
             href={project.liveLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
+            className="inline-flex min-h-10 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-60 sm:text-sm"
           >
             Live Demo
             <ExternalLink size={15} />
@@ -72,7 +76,7 @@ function ProjectCard({ project }) {
             href={project.githubLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
+            className="inline-flex min-h-10 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-60 sm:text-sm"
           >
             GitHub
             <ExternalLink size={15} />
@@ -80,7 +84,10 @@ function ProjectCard({ project }) {
         )}
 
         {!project.liveLink && !project.githubLink && (
-          <span className="text-sm" style={{ color: "var(--muted)" }}>
+          <span
+            className="text-xs sm:text-sm"
+            style={{ color: "var(--muted)" }}
+          >
             Project details coming soon
           </span>
         )}

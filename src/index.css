@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 /* Enable Tailwind dark mode using the .dark class */
@@ -25,18 +26,22 @@
 }
 
 /* Global reset */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  width: 100%;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  width: 100%;
   font-family: Inter, Arial, sans-serif;
   background: var(--background);
   color: var(--foreground);
@@ -45,20 +50,39 @@ body {
     color 200ms ease;
 }
 
+/* Prevent horizontal overflow */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
 /* Common elements */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font: inherit;
+}
+
+button {
   cursor: pointer;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
 }
 
 img {
   display: block;
-  max-width: 100%;
+  height: auto;
 }
 
 /* Text selection */
@@ -67,7 +91,7 @@ img {
   color: #171717;
 }
 
-/* Reusable container */
+/* Reusable responsive container */
 .container {
   width: 100%;
   max-width: 1152px;
@@ -75,9 +99,42 @@ img {
   padding-inline: 24px;
 }
 
-/* Mobile container spacing */
-@media (max-width: 640px) {
+/* Tablet */
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
   .container {
     padding-inline: 20px;
+  }
+
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 375px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
