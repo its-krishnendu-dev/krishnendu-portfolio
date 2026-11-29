@@ -1,3 +1,5 @@
+import Reveal from "../components/Reveal";
+
 function About() {
   return (
     <section
@@ -6,83 +8,95 @@ function About() {
     >
       <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-12 lg:gap-16">
         {/* Section heading */}
-        <div>
-          <p
-            className="mb-3 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm"
-            style={{ color: "var(--muted)" }}
-          >
-            About Me
-          </p>
+        <Reveal direction="left">
+          <div>
+            <p
+              className="mb-3 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm"
+              style={{ color: "var(--muted)" }}
+            >
+              About Me
+            </p>
 
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-            A little about
-            <br className="hidden sm:block" />
-            <span className="sm:hidden"> </span>
-            what I do.
-          </h2>
-        </div>
+            <h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+              A little about
+              <br className="hidden sm:block" />
+              <span className="sm:hidden"> </span>
+              what I do.
+            </h2>
+          </div>
+        </Reveal>
 
         {/* About content */}
         <div className="min-w-0">
-          <p
-            className="text-base leading-7 sm:text-lg sm:leading-8"
-            style={{ color: "var(--muted)" }}
-          >
-            I'm Krishnendu Guria, a frontend-focused MERN stack developer and a
-            Computer Science graduate. I enjoy building websites that are clean,
-            responsive, and easy to use.
-          </p>
+          <Reveal direction="up" delay={0.1}>
+            <p
+              className="text-base leading-7 sm:text-lg sm:leading-8"
+              style={{ color: "var(--muted)" }}
+            >
+              I'm Krishnendu Guria, a frontend-focused MERN stack developer and
+              a Computer Science graduate. I enjoy building websites that are
+              clean, responsive, and easy to use.
+            </p>
+          </Reveal>
 
-          <p
-            className="mt-4 text-sm leading-7 sm:mt-5 sm:text-base"
-            style={{ color: "var(--muted)" }}
-          >
-            I work with React, JavaScript, Tailwind CSS, and modern frontend
-            tools. I'm also learning backend development with Node.js, Express,
-            and MongoDB to build complete web applications.
-          </p>
+          <Reveal direction="up" delay={0.2}>
+            <p
+              className="mt-4 text-sm leading-7 sm:mt-5 sm:text-base"
+              style={{ color: "var(--muted)" }}
+            >
+              I work with React, JavaScript, Tailwind CSS, and modern frontend
+              tools. I'm also learning backend development with Node.js,
+              Express, and MongoDB to build complete web applications.
+            </p>
+          </Reveal>
 
           {/* Information cards */}
           <div className="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:mt-8 sm:gap-4">
             {/* Education card */}
-            <div
-              className="min-w-0 rounded-xl border p-4 sm:p-5"
-              style={{
-                borderColor: "var(--border)",
-                backgroundColor: "var(--surface)",
-              }}
-            >
-              <p className="text-2xl font-semibold sm:text-3xl">2026</p>
-
-              <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
-                B.Tech CSE Graduate
-              </p>
-
-              <a
-                href="https://www.technoindiauniversity.ac.in/"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex max-w-full items-center gap-1 text-xs font-medium underline underline-offset-4 transition-opacity hover:opacity-70 sm:text-sm"
+            <Reveal direction="up" delay={0.25}>
+              <div
+                className="h-full min-w-0 rounded-xl border p-4 transition-transform duration-200 hover:-translate-y-1 sm:p-5"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--surface)",
+                }}
               >
-                <span className="wrap-break-word">Techno India University</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+                <p className="text-2xl font-semibold sm:text-3xl">2026</p>
+
+                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+                  B.Tech CSE Graduate
+                </p>
+
+                <a
+                  href="https://www.technoindiauniversity.ac.in/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex max-w-full items-center gap-1 text-xs font-medium underline underline-offset-4 transition-opacity hover:opacity-70 sm:text-sm"
+                >
+                  <span className="wrap-break-word">
+                    Techno India University
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </Reveal>
 
             {/* Developer card */}
-            <div
-              className="min-w-0 rounded-xl border p-4 sm:p-5"
-              style={{
-                borderColor: "var(--border)",
-                backgroundColor: "var(--surface)",
-              }}
-            >
-              <p className="text-2xl font-semibold sm:text-3xl">MERN</p>
+            <Reveal direction="up" delay={0.35}>
+              <div
+                className="h-full min-w-0 rounded-xl border p-4 transition-transform duration-200 hover:-translate-y-1 sm:p-5"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--surface)",
+                }}
+              >
+                <p className="text-2xl font-semibold sm:text-3xl">MERN</p>
 
-              <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
-                Stack Developer
-              </p>
-            </div>
+                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+                  Stack Developer
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>
