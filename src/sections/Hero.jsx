@@ -220,7 +220,7 @@ function Hero() {
           <Reveal direction="up" delay={0.5}>
             <div className="mt-8 flex items-center gap-3 sm:mt-10">
               <a
-                href="mailto:your-email@example.com"
+                href="mailto:krishnenduguria2206@gmail.com"
                 aria-label="Email"
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
               >
