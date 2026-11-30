@@ -227,31 +227,13 @@ function Hero() {
                 <Mail size={18} />
               </a>
 
-              <div className="group relative">
-                <button
-                  type="button"
-                  aria-label="Call"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
-                >
-                  <Phone size={18} />
-                </button>
-
-                <div className="absolute bottom-full left-1/2 z-50 mb-2 hidden w-48 -translate-x-1/2 rounded-xl border border-neutral-200 bg-white p-2 shadow-lg group-hover:block dark:border-neutral-800 dark:bg-neutral-900">
-                  <a
-                    href="tel:+918942879556"
-                    className="block rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800"
-                  >
-                    Primary: 8942879556
-                  </a>
-
-                  <a
-                    href="tel:+918617404639"
-                    className="block rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800"
-                  >
-                    Alternate: 8617404639
-                  </a>
-                </div>
-              </div>
+              <a
+                href="tel:+918942879556"
+                aria-label="Call"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
+              >
+                <Phone size={18} />
+              </a>
 
               <a
                 href="https://github.com/its-krishnendu-dev"
