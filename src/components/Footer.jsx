@@ -196,7 +196,7 @@ function Footer() {
                   {/* Phone Contact */}
                   <li>
                     <a
-                      href="tel:+91YOURPHONENUMBER"
+                      href="tel:+918942879556"
                       className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
                     >
                       <Phone size={16} />
