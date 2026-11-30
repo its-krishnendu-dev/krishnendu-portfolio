@@ -137,7 +137,7 @@ function Hero() {
                 }}
               >
                 <img
-                  src="/images/profile.jpg"
+                  src="https://res.cloudinary.com/jlfx6dob/image/upload/v1796063544/profile.jpg"
                   alt="Krishnendu Guria"
                   className="block h-full w-full rounded-full object-cover"
                   style={{
@@ -191,7 +191,6 @@ function Hero() {
           {/* CV and Projects buttons */}
           <Reveal direction="up" delay={0.4}>
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
-
               {/* Download CV */}
               <a
                 href="/My_Resume.pdf"
