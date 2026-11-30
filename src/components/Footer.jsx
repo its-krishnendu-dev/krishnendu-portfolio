@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Reveal from "./Reveal";
 
@@ -55,6 +55,7 @@ function Footer() {
                 and modern web technologies.
               </p>
 
+              {/* Get in Touch */}
               <a
                 href="mailto:krishnenduguria2206@gmail.com"
                 className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
@@ -63,6 +64,34 @@ function Footer() {
                 Get in touch
                 <ArrowUpRight size={15} />
               </a>
+
+              {/* CV Links */}
+              <div className="mt-4 flex flex-wrap gap-3">
+                {/* View CV */}
+                <a
+                  href="/My_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-neutral-300 px-4 text-sm font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                >
+                  View CV
+                  <ArrowUpRight size={14} className="ml-2" />
+                </a>
+
+                {/* Download CV */}
+                <a
+                  href="/My_Resume.pdf"
+                  download="Krishnendu-Guria-CV.pdf"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80"
+                  style={{
+                    backgroundColor: "var(--foreground)",
+                    color: "var(--background)",
+                  }}
+                >
+                  Download CV
+                  <ArrowUpRight size={14} className="ml-2" />
+                </a>
+              </div>
             </div>
           </Reveal>
 
@@ -136,6 +165,7 @@ function Footer() {
                 </h4>
 
                 <ul className="space-y-3 text-sm">
+                  {/* GitHub */}
                   <li>
                     <a
                       href="https://github.com/its-krishnendu-dev"
@@ -149,6 +179,7 @@ function Footer() {
                     </a>
                   </li>
 
+                  {/* LinkedIn */}
                   <li>
                     <a
                       href="https://www.linkedin.com/in/krishnendu-guria-8aa9ab33a/"
@@ -158,6 +189,30 @@ function Footer() {
                     >
                       <FaLinkedin size={16} />
                       LinkedIn
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </li>
+
+                  {/* Phone Contact */}
+                  <li>
+                    <a
+                      href="tel:+91YOURPHONENUMBER"
+                      className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
+                    >
+                      <Phone size={16} />
+                      Contact
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </li>
+
+                  {/* Email */}
+                  <li>
+                    <a
+                      href="mailto:krishnenduguria2206@gmail.com"
+                      className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
+                    >
+                      <Mail size={16} />
+                      Email
                       <ArrowUpRight size={14} />
                     </a>
                   </li>

@@ -143,3 +143,29 @@ img {
 main > section + section {
   border-top: 1px solid var(--border);
 }
+
+/* Floating animation for the hero code card */
+@keyframes hero-card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero-code-card {
+  animation: hero-card-float 5s ease-in-out infinite;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-code-card {
+    animation: none;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}

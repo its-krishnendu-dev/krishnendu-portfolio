@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import ThemeToggle from "./ThemeToggle";
 
 function Navbar({ theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   const navLinks = [
     { label: "Home", href: "#home" },
@@ -18,6 +19,101 @@ function Navbar({ theme, toggleTheme }) {
     setMenuOpen(false);
   };
 
+  // Detect active section while scrolling
+  useEffect(() => {
+    const sectionIds = navLinks.map((link) => link.href.slice(1));
+
+    const updateActiveSection = () => {
+      const header = document.querySelector("header");
+      const headerHeight = header?.getBoundingClientRect().height || 80;
+
+      // Detection line just below the navbar
+      const activationPoint = headerHeight + 20;
+
+      let currentSection = "home";
+      let foundSection = false;
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+
+        if (!section) return;
+
+        const rect = section.getBoundingClientRect();
+
+        // Activate only the section containing the detection line
+        if (rect.top <= activationPoint && rect.bottom > activationPoint) {
+          currentSection = id;
+          foundSection = true;
+        }
+      });
+
+      // If no section contains the detection line,
+      // use the last section above it
+      if (!foundSection) {
+        sectionIds.forEach((id) => {
+          const section = document.getElementById(id);
+
+          if (!section) return;
+
+          const rect = section.getBoundingClientRect();
+
+          if (rect.top <= activationPoint) {
+            currentSection = id;
+          }
+        });
+      }
+
+      // Keep Contact active at the bottom of the page
+      const atPageBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5;
+
+      if (atPageBottom) {
+        currentSection = "contact";
+      }
+
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateActiveSection);
+
+    updateActiveSection();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
+
+  // Handle navigation clicks
+  const handleNavClick = (event, sectionId) => {
+    event.preventDefault();
+
+    const section = document.getElementById(sectionId);
+
+    if (!section) return;
+
+    setActiveSection(sectionId);
+    setMenuOpen(false);
+
+    const header = document.querySelector("header");
+    const headerHeight = header?.getBoundingClientRect().height || 80;
+
+    const targetPosition =
+      section.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+
+    history.replaceState(null, "", `#${sectionId}`);
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <header
       className="sticky top-0 z-50 border-b backdrop-blur-md"
@@ -28,14 +124,15 @@ function Navbar({ theme, toggleTheme }) {
     >
       <nav className="container flex h-16 items-center justify-between sm:h-20">
         {/* Portfolio logo */}
-        <a href="#home" className="flex items-center gap-2" onClick={closeMenu}>
-          <img
-            src="/images/portfolio-logo.png"
-            alt="KG logo"
-            className="h-10 w-10 rounded-full object-contain"
-          />
-          <span className="text-lg font-semibold tracking-tight">
-            Krishnendu Guria
+        <a
+          href="#home"
+          className="flex items-center gap-2"
+          onClick={(event) => handleNavClick(event, "home")}
+        >
+          <span className="font-mono text-lg font-semibold tracking-tight">
+            <span className="text-indigo-500">{"<"}</span>
+            krishnendu
+            <span className="text-indigo-500">{" />"}</span>
           </span>
         </a>
 
@@ -45,15 +142,31 @@ function Navbar({ theme, toggleTheme }) {
             className="flex items-center gap-5 text-sm lg:gap-8"
             style={{ color: "var(--muted)" }}
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:opacity-70"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const sectionId = link.href.slice(1);
+              const isActive = activeSection === sectionId;
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(event) => handleNavClick(event, sectionId)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative py-2 transition-colors duration-200 ${
+                    isActive ? "text-indigo-500" : "hover:text-indigo-500"
+                  }`}
+                >
+                  {link.label}
+
+                  {/* Active underline */}
+                  <span
+                    className={`absolute bottom-0 left-0 h-0.5 rounded-full bg-indigo-500 transition-[width] duration-300 ease-in-out ${
+                      isActive ? "w-full" : "w-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </div>
 
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
@@ -91,17 +204,33 @@ function Navbar({ theme, toggleTheme }) {
           }}
         >
           <div className="container flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="rounded-lg px-3 py-3 text-sm transition-colors hover:opacity-70"
-                style={{ color: "var(--muted)" }}
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const sectionId = link.href.slice(1);
+              const isActive = activeSection === sectionId;
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(event) => handleNavClick(event, sectionId)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${
+                    isActive
+                      ? "bg-indigo-500/10 text-indigo-500"
+                      : "hover:bg-indigo-500/5"
+                  }`}
+                  style={{
+                    color: isActive ? undefined : "var(--muted)",
+                  }}
+                >
+                  {link.label}
+
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                  )}
+                </a>
+              );
+            })}
           </div>
         </div>
       )}

@@ -7,10 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+
+# Build files
 dist
 dist-ssr
 *.local
+
+# Personal photo - do not upload to GitHub
+/public/images/profile.jpg
 
 # Editor directories and files
 .vscode/*
