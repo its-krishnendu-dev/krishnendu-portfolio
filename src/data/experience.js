@@ -3,7 +3,7 @@ const experience = [
     company: "Adyapan",
     role: "Web Development Intern",
     type: "Internship",
-    duration: "Add your internship dates",
+    duration: "Sep 2026 – Present",
     description:
       "Worked on web development projects as part of an internship, applying frontend development skills to build responsive and user-friendly interfaces.",
     responsibilities: [
