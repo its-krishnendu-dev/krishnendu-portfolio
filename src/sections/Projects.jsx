@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
-import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
 
 function Projects() {
@@ -31,11 +30,21 @@ function Projects() {
       <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <Reveal direction="left">
-            <SectionHeading
-              label="Selected Work"
-              title="Projects I've built."
-              description="A few projects where I've applied my skills to build practical web experiences."
-            />
+            <div className="max-w-2xl">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+                Selected Work
+              </p>
+
+              <h2 className="text-3xl font-semibold tracking-tight text-(--foreground) sm:text-4xl lg:text-5xl">
+                Projects I&apos;ve{" "}
+                <span className="text-indigo-500">built.</span>
+              </h2>
+
+              <p className="mt-5 text-sm leading-7 text-(--muted) sm:text-base">
+                A few projects where I&apos;ve applied my skills to build
+                practical web experiences.
+              </p>
+            </div>
           </Reveal>
         </div>
 
@@ -46,20 +55,24 @@ function Projects() {
               type="button"
               onClick={previousProject}
               aria-label="Previous project"
-              className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-black/5 dark:hover:bg-white/5"
-              style={{ borderColor: "var(--border)" }}
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/5 text-indigo-500 transition-all duration-300 hover:border-indigo-500/60 hover:bg-indigo-500/10"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft
+                size={20}
+                className="transition-transform duration-300 group-hover:-translate-x-0.5"
+              />
             </button>
 
             <button
               type="button"
               onClick={nextProject}
               aria-label="Next project"
-              className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-black/5 dark:hover:bg-white/5"
-              style={{ borderColor: "var(--border)" }}
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/5 text-indigo-500 transition-all duration-300 hover:border-indigo-500/60 hover:bg-indigo-500/10"
             >
-              <ChevronRight size={20} />
+              <ChevronRight
+                size={20}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
             </button>
           </div>
         </Reveal>
@@ -79,7 +92,10 @@ function Projects() {
             }}
           >
             {projects.map((project) => (
-              <div key={project.title} className="w-full min-w-0 shrink-0">
+              <div
+                key={project.title}
+                className="w-full min-w-0 shrink-0"
+              >
                 <ProjectCard project={project} />
               </div>
             ))}
@@ -97,23 +113,16 @@ function Projects() {
               onClick={() => setCurrentIndex(index)}
               aria-label={`Go to project ${index + 1}`}
               aria-current={currentIndex === index ? "true" : undefined}
-              className={`h-2 rounded-full transition-all ${
-                currentIndex === index ? "w-8" : "w-2"
+              className={`h-2 rounded-full transition-all duration-300 ${
+                currentIndex === index
+                  ? "w-8 bg-indigo-500"
+                  : "w-2 bg-(--border) hover:bg-indigo-500/50"
               }`}
-              style={{
-                backgroundColor:
-                  currentIndex === index
-                    ? "var(--foreground)"
-                    : "var(--border)",
-              }}
             />
           ))}
         </div>
 
-        <p
-          className="shrink-0 text-xs tabular-nums sm:text-sm"
-          style={{ color: "var(--muted)" }}
-        >
+        <p className="shrink-0 text-xs tabular-nums text-(--muted) sm:text-sm">
           {String(currentIndex + 1).padStart(2, "0")} /{" "}
           {String(projects.length).padStart(2, "0")}
         </p>
@@ -124,21 +133,25 @@ function Projects() {
         <button
           type="button"
           onClick={previousProject}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm"
-          style={{ borderColor: "var(--border)" }}
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-indigo-500/30 px-4 py-2 text-sm text-indigo-500 transition-all duration-300 hover:border-indigo-500/60 hover:bg-indigo-500/10"
         >
-          <ChevronLeft size={18} />
+          <ChevronLeft
+            size={18}
+            className="transition-transform duration-300 group-hover:-translate-x-0.5"
+          />
           Previous
         </button>
 
         <button
           type="button"
           onClick={nextProject}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm"
-          style={{ borderColor: "var(--border)" }}
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-indigo-500/30 px-4 py-2 text-sm text-indigo-500 transition-all duration-300 hover:border-indigo-500/60 hover:bg-indigo-500/10"
         >
           Next
-          <ChevronRight size={18} />
+          <ChevronRight
+            size={18}
+            className="transition-transform duration-300 group-hover:translate-x-0.5"
+          />
         </button>
       </div>
     </section>

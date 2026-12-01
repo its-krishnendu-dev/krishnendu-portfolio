@@ -12,15 +12,12 @@ function Experience() {
       {/* Section heading */}
       <Reveal direction="left">
         <div className="mb-8 sm:mb-10 md:mb-12">
-          <p
-            className="mb-3 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm"
-            style={{ color: "var(--muted)" }}
-          >
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-indigo-500 sm:text-sm">
             Experience
           </p>
 
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-            Where I've worked.
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-(--foreground) sm:text-4xl md:text-5xl">
+            Where I've <span className="text-indigo-500">worked.</span>
           </h2>
         </div>
       </Reveal>
@@ -32,9 +29,8 @@ function Experience() {
             <motion.article
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
-              className="min-w-0 rounded-2xl border p-4 sm:p-6 md:p-8"
+              className="group min-w-0 rounded-2xl border border-(--border) p-4 transition-all duration-300 hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10 sm:p-6 md:p-8"
               style={{
-                borderColor: "var(--border)",
                 backgroundColor: "var(--surface)",
               }}
             >
@@ -48,14 +44,11 @@ function Experience() {
                     {item.type} · {item.duration}
                   </p>
 
-                  <h3 className="wrap-break-word text-xl font-semibold sm:text-2xl">
+                  <h3 className="wrap-break-word text-xl font-semibold text-(--foreground) transition-colors duration-300 group-hover:text-indigo-500 sm:text-2xl">
                     {item.role}
                   </h3>
 
-                  <p
-                    className="mt-2 wrap-break-word text-sm sm:text-base"
-                    style={{ color: "var(--muted)" }}
-                  >
+                  <p className="mt-2 wrap-break-word text-sm font-medium text-indigo-500 sm:text-base">
                     {item.company}
                   </p>
                 </div>
@@ -65,21 +58,27 @@ function Experience() {
                   <a
                     href="https://adyapan.com/"
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-10 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-60 sm:text-sm"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 text-xs font-medium text-indigo-500 transition-colors duration-300 hover:text-indigo-400 sm:text-sm"
                   >
                     Company Website
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </a>
 
                   <a
                     href="https://www.linkedin.com/company/adyapan-edutech-pvt-ltd/"
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-10 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-60 sm:text-sm"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 text-xs font-medium text-indigo-500 transition-colors duration-300 hover:text-indigo-400 sm:text-sm"
                   >
                     LinkedIn
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </a>
                 </div>
               </div>
@@ -100,7 +99,10 @@ function Experience() {
                     className="flex gap-3 text-sm leading-6 sm:text-base"
                     style={{ color: "var(--muted)" }}
                   >
-                    <span className="shrink-0" aria-hidden="true">
+                    <span
+                      className="shrink-0 font-semibold text-indigo-500"
+                      aria-hidden="true"
+                    >
                       —
                     </span>
 

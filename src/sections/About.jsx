@@ -10,18 +10,15 @@ function About() {
         {/* Section heading */}
         <Reveal direction="left">
           <div>
-            <p
-              className="mb-3 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm"
-              style={{ color: "var(--muted)" }}
-            >
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-indigo-500 sm:text-sm">
               About Me
             </p>
 
-            <h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-(--foreground) sm:text-4xl md:text-5xl">
               A little about
               <br className="hidden sm:block" />
               <span className="sm:hidden"> </span>
-              what I do.
+              <span className="text-indigo-500">what I do.</span>
             </h2>
           </div>
         </Reveal>
@@ -55,23 +52,27 @@ function About() {
             {/* Education card */}
             <Reveal direction="up" delay={0.25}>
               <div
-                className="h-full min-w-0 rounded-xl border p-4 transition-transform duration-200 hover:-translate-y-1 sm:p-5"
+                className="h-full min-w-0 rounded-xl border border-(--border) p-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10 sm:p-5"
                 style={{
-                  borderColor: "var(--border)",
                   backgroundColor: "var(--surface)",
                 }}
               >
-                <p className="text-2xl font-semibold sm:text-3xl">2026</p>
+                <p className="text-2xl font-semibold text-indigo-500 sm:text-3xl">
+                  2026
+                </p>
 
-                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+                <p
+                  className="mt-2 text-sm"
+                  style={{ color: "var(--muted)" }}
+                >
                   B.Tech CSE Graduate
                 </p>
 
                 <a
                   href="https://www.technoindiauniversity.ac.in/"
                   target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-flex max-w-full items-center gap-1 text-xs font-medium underline underline-offset-4 transition-opacity hover:opacity-70 sm:text-sm"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex max-w-full items-center gap-1 text-xs font-medium text-indigo-500 underline underline-offset-4 transition-colors hover:text-indigo-400 sm:text-sm"
                 >
                   <span className="wrap-break-word">
                     Techno India University
@@ -84,15 +85,19 @@ function About() {
             {/* Developer card */}
             <Reveal direction="up" delay={0.35}>
               <div
-                className="h-full min-w-0 rounded-xl border p-4 transition-transform duration-200 hover:-translate-y-1 sm:p-5"
+                className="h-full min-w-0 rounded-xl border border-(--border) p-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10 sm:p-5"
                 style={{
-                  borderColor: "var(--border)",
                   backgroundColor: "var(--surface)",
                 }}
               >
-                <p className="text-2xl font-semibold sm:text-3xl">MERN</p>
+                <p className="text-2xl font-semibold text-indigo-500 sm:text-3xl">
+                  MERN
+                </p>
 
-                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+                <p
+                  className="mt-2 text-sm"
+                  style={{ color: "var(--muted)" }}
+                >
                   Stack Developer
                 </p>
               </div>

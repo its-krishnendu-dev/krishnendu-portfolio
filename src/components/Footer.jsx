@@ -6,9 +6,8 @@ import Reveal from "./Reveal";
 function Footer() {
   return (
     <footer
-      className="border-t"
+      className="border-t border-(--border) bg-(--background)"
       style={{
-        borderColor: "var(--border)",
         backgroundColor: "var(--background)",
       }}
     >
@@ -20,37 +19,30 @@ function Footer() {
             <div className="min-w-0">
               <a
                 href="#home"
-                className="inline-flex items-center gap-3"
+                className="group inline-flex items-center gap-3"
                 aria-label="Back to homepage"
               >
                 <img
-                  src="/images/portfolio-logo.png"
+                  src="https://res.cloudinary.com/jlfx6dob/image/upload/v1796105189/portfolio-logo.png"
                   alt="KG logo"
-                  className="size-10 shrink-0 rounded-xl border object-contain sm:size-11"
+                  className="size-10 shrink-0 rounded-full border border-(--border) object-contain transition-colors duration-300 group-hover:border-indigo-500/50 sm:size-11"
                   style={{
-                    borderColor: "var(--border)",
                     backgroundColor: "var(--surface)",
                   }}
                 />
 
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold sm:text-base">
+                  <h3 className="text-sm font-semibold transition-colors duration-300 group-hover:text-indigo-500 sm:text-base">
                     Krishnendu Guria
                   </h3>
 
-                  <p
-                    className="mt-0.5 text-xs"
-                    style={{ color: "var(--muted)" }}
-                  >
+                  <p className="mt-0.5 text-xs text-(--muted)">
                     Frontend Developer
                   </p>
                 </div>
               </a>
 
-              <p
-                className="mt-5 max-w-sm text-sm leading-7"
-                style={{ color: "var(--muted)" }}
-              >
+              <p className="mt-5 max-w-sm text-sm leading-7 text-(--muted)">
                 I build responsive and user-friendly web experiences with React
                 and modern web technologies.
               </p>
@@ -58,7 +50,7 @@ function Footer() {
               {/* Get in Touch */}
               <a
                 href="mailto:krishnenduguria2206@gmail.com"
-                className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
+                className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-indigo-500 transition-colors duration-300 hover:text-indigo-400"
               >
                 <Mail size={16} />
                 Get in touch
@@ -72,7 +64,7 @@ function Footer() {
                   href="/My_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-neutral-300 px-4 text-sm font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-(--border) px-4 text-sm font-medium transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-500/5 hover:text-indigo-500"
                 >
                   View CV
                   <ArrowUpRight size={14} className="ml-2" />
@@ -82,11 +74,7 @@ function Footer() {
                 <a
                   href="/My_Resume.pdf"
                   download="Krishnendu-Guria-CV.pdf"
-                  className="inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-opacity hover:opacity-80"
-                  style={{
-                    backgroundColor: "var(--foreground)",
-                    color: "var(--background)",
-                  }}
+                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-indigo-600 px-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-indigo-500"
                 >
                   Download CV
                   <ArrowUpRight size={14} className="ml-2" />
@@ -100,67 +88,33 @@ function Footer() {
             <div className="grid grid-cols-2 gap-6 sm:gap-8 md:justify-items-end">
               {/* Navigation */}
               <div>
-                <h4
-                  className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] sm:mb-5"
-                  style={{ color: "var(--muted)" }}
-                >
+                <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-indigo-500 sm:mb-5">
                   Navigation
                 </h4>
 
                 <ul className="space-y-3 text-sm">
-                  <li>
-                    <a
-                      href="#home"
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      Home
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="#about"
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      About
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="#projects"
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      Projects
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="#experience"
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      Experience
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="#contact"
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      Contact
-                    </a>
-                  </li>
+                  {[
+                    ["Home", "#home"],
+                    ["About", "#about"],
+                    ["Projects", "#projects"],
+                    ["Experience", "#experience"],
+                    ["Contact", "#contact"],
+                  ].map(([label, href]) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        className="inline-block transition-colors duration-300 hover:translate-x-1 hover:text-indigo-500"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               {/* Connect */}
               <div>
-                <h4
-                  className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] sm:mb-5"
-                  style={{ color: "var(--muted)" }}
-                >
+                <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-indigo-500 sm:mb-5">
                   Connect
                 </h4>
 
@@ -170,8 +124,8 @@ function Footer() {
                     <a
                       href="https://github.com/its-krishnendu-dev"
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-indigo-500"
                     >
                       <FaGithub size={16} />
                       GitHub
@@ -184,8 +138,8 @@ function Footer() {
                     <a
                       href="https://www.linkedin.com/in/krishnendu-guria-8aa9ab33a/"
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-indigo-500"
                     >
                       <FaLinkedin size={16} />
                       LinkedIn
@@ -197,7 +151,7 @@ function Footer() {
                   <li>
                     <a
                       href="tel:+918942879556"
-                      className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
+                      className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-indigo-500"
                     >
                       <Phone size={16} />
                       Contact
@@ -209,7 +163,7 @@ function Footer() {
                   <li>
                     <a
                       href="mailto:krishnenduguria2206@gmail.com"
-                      className="inline-flex items-center gap-2 transition-opacity hover:opacity-60"
+                      className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-indigo-500"
                     >
                       <Mail size={16} />
                       Email
@@ -224,11 +178,8 @@ function Footer() {
 
         {/* Bottom Footer */}
         <Reveal direction="up" delay={0.1}>
-          <div
-            className="flex flex-col items-start justify-between gap-4 border-t py-5 sm:flex-row sm:items-center sm:py-6"
-            style={{ borderColor: "var(--border)" }}
-          >
-            <p className="text-xs leading-6" style={{ color: "var(--muted)" }}>
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-(--border) py-5 sm:flex-row sm:items-center sm:py-6">
+            <p className="text-xs leading-6 text-(--muted)">
               © {new Date().getFullYear()} Krishnendu Guria. All rights
               reserved.
             </p>
@@ -238,8 +189,7 @@ function Footer() {
               transition={{ duration: 0.2 }}
               href="#home"
               aria-label="Back to top"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
-              style={{ borderColor: "var(--border)" }}
+              className="flex size-10 shrink-0 items-center justify-center rounded-full border border-(--border) text-indigo-500 transition-all duration-300 hover:border-indigo-500 hover:bg-indigo-500/10"
             >
               <ArrowUp size={16} />
             </motion.a>

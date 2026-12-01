@@ -18,7 +18,6 @@ const developerCode = `const developer = {
   building: "Responsive web applications",
 };`;
 
-// Syntax highlighting for the animated code editor
 function renderHighlightedCode(code) {
   const pattern =
     /("(?:[^"\\]|\\.)*"|\b(?:const|let|var|return|true|false|null)\b|\b(?:name|role|skills|openTo|building)\b|[{}(),.:;]|\[|\])/g;
@@ -28,20 +27,13 @@ function renderHighlightedCode(code) {
 
     let color = "text-neutral-700 dark:text-neutral-300";
 
-    // Strings
     if (/^"/.test(part)) {
       color = "text-emerald-600 dark:text-emerald-400";
-    }
-    // JavaScript keywords
-    else if (/^(const|let|var|return|true|false|null)$/.test(part)) {
+    } else if (/^(const|let|var|return|true|false|null)$/.test(part)) {
       color = "text-violet-600 dark:text-violet-400";
-    }
-    // Object property names
-    else if (/^(name|role|skills|openTo|building)$/.test(part)) {
-      color = "text-sky-600 dark:text-sky-400";
-    }
-    // Brackets and punctuation
-    else if (/^[{}(),.:;\[\]]$/.test(part)) {
+    } else if (/^(name|role|skills|openTo|building)$/.test(part)) {
+      color = "text-indigo-600 dark:text-indigo-400";
+    } else if (/^[{}(),.:;\[\]]$/.test(part)) {
       color = "text-neutral-500 dark:text-neutral-400";
     }
 
@@ -80,17 +72,21 @@ function CodeEditor() {
 
   return (
     <div
-      className="hero-code-card w-full overflow-hidden rounded-2xl border border-neutral-200 shadow-xl shadow-neutral-200/40 dark:border-neutral-800 dark:shadow-black/20"
-      style={{ backgroundColor: "var(--surface)" }}
+      className="hero-code-card w-full overflow-hidden rounded-2xl border border-indigo-500/20 shadow-xl shadow-indigo-500/10 transition-all duration-300 hover:border-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-500/15"
+      style={{
+        backgroundColor: "var(--surface)",
+        backgroundImage:
+          "linear-gradient(to bottom right, rgba(99, 102, 241, 0.06), transparent 60%)",
+      }}
       aria-label="Animated developer code editor"
     >
       {/* Editor header */}
-      <div className="flex items-center gap-2 border-b border-neutral-200 px-4 py-4 dark:border-neutral-800">
+      <div className="flex items-center gap-2 border-b border-indigo-500/15 px-4 py-4">
         <span className="h-3 w-3 rounded-full bg-red-400" />
         <span className="h-3 w-3 rounded-full bg-yellow-400" />
         <span className="h-3 w-3 rounded-full bg-green-400" />
 
-        <span className="ml-3 font-mono text-xs text-neutral-500">
+        <span className="ml-3 font-mono text-xs text-(--muted)">
           developer.js
         </span>
       </div>
@@ -100,17 +96,17 @@ function CodeEditor() {
         <pre className="whitespace-pre-wrap wrap-break-word font-mono text-xs leading-6 sm:text-sm sm:leading-7">
           <code>{renderHighlightedCode(visibleCode)}</code>
           <span
-            className="ml-0.5 inline-block h-4 w-2 animate-pulse align-middle"
-            style={{ backgroundColor: "var(--foreground)" }}
+            className="ml-0.5 inline-block h-4 w-2 animate-pulse rounded-sm align-middle"
+            style={{ backgroundColor: "#6366f1" }}
             aria-hidden="true"
           />
         </pre>
       </div>
 
       {/* Editor footer */}
-      <div className="flex items-center justify-between border-t border-neutral-200 px-4 py-3 dark:border-neutral-800">
-        <span className="font-mono text-xs text-neutral-500">JavaScript</span>
-        <span className="text-xs text-neutral-500">Portfolio · 2026</span>
+      <div className="flex items-center justify-between border-t border-indigo-500/15 px-4 py-3">
+        <span className="font-mono text-xs text-(--muted)">JavaScript</span>
+        <span className="text-xs text-(--muted)">Portfolio · 2026</span>
       </div>
     </div>
   );
@@ -128,21 +124,12 @@ function Hero() {
           {/* Profile image and availability */}
           <Reveal direction="left" delay={0.05}>
             <div className="mb-8 flex flex-wrap items-center gap-4 sm:mb-10">
-              <div
-                className="shrink-0 overflow-hidden rounded-full border-2 border-neutral-200 p-1 dark:border-neutral-700"
-                style={{
-                  width: "80px",
-                  height: "80px",
-                  minWidth: "80px",
-                }}
-              >
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full">
                 <img
                   src="https://res.cloudinary.com/jlfx6dob/image/upload/v1796063544/profile.jpg"
                   alt="Krishnendu Guria"
-                  className="block h-full w-full rounded-full object-cover"
-                  style={{
-                    objectPosition: "center 25%",
-                  }}
+                  className="h-full w-full rounded-full object-cover"
+                  style={{ objectPosition: "center 25%" }}
                 />
               </div>
 
@@ -165,7 +152,7 @@ function Hero() {
 
           {/* Name */}
           <Reveal direction="left" delay={0.2}>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-(--foreground) sm:text-5xl lg:text-6xl">
               Krishnendu Guria
             </h1>
           </Reveal>
@@ -181,7 +168,7 @@ function Hero() {
 
           {/* Introduction */}
           <Reveal direction="left" delay={0.3}>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600 sm:mt-6 sm:text-base sm:leading-8 dark:text-neutral-400">
+            <p className="mt-5 max-w-xl text-sm leading-7 text-(--muted) sm:mt-6 sm:text-base sm:leading-8">
               I build responsive websites and web applications with clean
               interfaces, thoughtful user experiences, and practical
               functionality.
@@ -191,24 +178,18 @@ function Hero() {
           {/* CV and Projects buttons */}
           <Reveal direction="up" delay={0.4}>
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
-              {/* Download CV */}
               <a
                 href="/My_Resume.pdf"
                 download="Krishnendu-Guria-CV.pdf"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-opacity duration-200 hover:opacity-80 sm:px-6"
-                style={{
-                  backgroundColor: "var(--foreground)",
-                  color: "var(--background)",
-                }}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-medium text-white shadow-md shadow-indigo-500/20 transition-all duration-300 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/30 sm:px-6"
               >
                 <Download size={16} />
                 Download CV
               </a>
 
-              {/* View Projects */}
               <a
                 href="#projects"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-neutral-300 px-5 py-3 text-sm font-medium transition-colors duration-200 hover:bg-neutral-100 sm:px-6 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-indigo-500/30 px-5 py-3 text-sm font-medium text-indigo-500 transition-all duration-300 hover:border-indigo-500/60 hover:bg-indigo-500/5 sm:px-6"
               >
                 View Projects
                 <ArrowUpRight size={16} />
@@ -222,7 +203,7 @@ function Hero() {
               <a
                 href="mailto:krishnenduguria2206@gmail.com"
                 aria-label="Email"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--border) text-(--muted) transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-500/5 hover:text-indigo-500"
               >
                 <Mail size={18} />
               </a>
@@ -230,7 +211,7 @@ function Hero() {
               <a
                 href="tel:+918942879556"
                 aria-label="Call"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--border) text-(--muted) transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-500/5 hover:text-indigo-500"
               >
                 <Phone size={18} />
               </a>
@@ -240,7 +221,7 @@ function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--border) text-(--muted) transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-500/5 hover:text-indigo-500"
               >
                 <FaGithub size={18} />
               </a>
@@ -250,7 +231,7 @@ function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-colors hover:text-neutral-900 dark:border-neutral-800 dark:hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--border) text-(--muted) transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-500/5 hover:text-indigo-500"
               >
                 <FaLinkedin size={18} />
               </a>

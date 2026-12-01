@@ -12,15 +12,12 @@ function Education() {
       {/* Section heading */}
       <Reveal direction="left">
         <div className="mb-8 sm:mb-10 md:mb-12">
-          <p
-            className="mb-3 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm"
-            style={{ color: "var(--muted)" }}
-          >
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-indigo-500 sm:text-sm">
             Education
           </p>
 
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-            Academic background.
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-(--foreground) sm:text-4xl md:text-5xl">
+            Academic <span className="text-indigo-500">background.</span>
           </h2>
         </div>
       </Reveal>
@@ -32,23 +29,19 @@ function Education() {
             <motion.article
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
-              className="grid min-w-0 gap-4 rounded-2xl border p-4 sm:p-6 md:grid-cols-[120px_1fr] md:gap-8 md:p-8 lg:grid-cols-[140px_1fr]"
+              className="group grid min-w-0 gap-4 rounded-2xl border border-(--border) p-4 transition-all duration-300 hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10 sm:p-6 md:grid-cols-[120px_1fr] md:gap-8 md:p-8 lg:grid-cols-[140px_1fr]"
               style={{
-                borderColor: "var(--border)",
                 backgroundColor: "var(--surface)",
               }}
             >
               {/* Year */}
-              <p
-                className="text-xs font-medium sm:text-sm"
-                style={{ color: "var(--muted)" }}
-              >
+              <p className="text-xs font-medium text-indigo-500 sm:text-sm">
                 {item.year}
               </p>
 
               {/* Education details */}
               <div className="min-w-0">
-                <h3 className="wrap-break-word text-base font-semibold sm:text-lg md:text-xl">
+                <h3 className="wrap-break-word text-base font-semibold text-(--foreground) transition-colors duration-300 group-hover:text-indigo-500 sm:text-lg md:text-xl">
                   {item.degree}
                 </h3>
 
@@ -59,10 +52,7 @@ function Education() {
                   {item.institution}
                 </p>
 
-                <p
-                  className="mt-3 text-sm font-medium"
-                  style={{ color: "var(--muted)" }}
-                >
+                <p className="mt-3 text-sm font-medium text-indigo-500">
                   {item.result}
                 </p>
 
@@ -70,11 +60,14 @@ function Education() {
                   <a
                     href={item.website}
                     target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-60 sm:text-sm"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-medium text-indigo-500 transition-colors duration-300 hover:text-indigo-400 sm:text-sm"
                   >
                     University Website
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </a>
                 )}
               </div>

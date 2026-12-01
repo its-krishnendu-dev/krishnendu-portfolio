@@ -8,6 +8,7 @@ import Experience from "./sections/Experience";
 import Education from "./sections/Education";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
+import MyApproach from "./components/MyApproach";
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -27,6 +28,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <MyApproach />
         <Experience />
         <Education />
         <Contact />
