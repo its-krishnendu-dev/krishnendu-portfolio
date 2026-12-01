@@ -1,16 +1,48 @@
-# React + Vite
+# Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A professional portfolio showcasing my journey as a Frontend Developer, my web development skills, selected projects, and experience in building modern web experiences.
 
-Currently, two official plugins are available:
+## About Me
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Hello! I'm Krishnendu Guria, a B.Tech Computer Science graduate and aspiring Frontend / MERN Stack Developer.
 
-## React Compiler
+I enjoy building clean, responsive, and user-friendly websites with a strong focus on design, usability, and performance.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This portfolio represents my development journey, technical interests, and the work I have completed as I continue growing as a web developer.
 
-## Expanding the ESLint configuration
+## Professional Focus
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Frontend Web Development
+- Responsive Web Design
+- User Interface Development
+- Modern Website Design
+- Interactive Web Experiences
+- Web Application Development
+- UI/UX Principles
+- Website Performance and Accessibility
+
+## Portfolio Highlights
+
+- Introduction and professional background
+- Education and development journey
+- Technical skills and areas of expertise
+- Selected projects and live demonstrations
+- Development approach and workflow
+- Contact information for professional opportunities
+
+## Career Objective
+
+My goal is to contribute to a professional development team where I can build meaningful web experiences, improve my technical skills, and create accessible, reliable, and user-focused applications.
+
+I am interested in opportunities related to Frontend Development, React Development, and Web Development.
+
+## Connect With Me
+
+- **GitHub:** [its-krishnendu-dev](https://github.com/its-krishnendu-dev)
+- **Portfolio:** [View My Portfolio](https://krishnendu-portfolio-blush.vercel.app/)
+- **LinkedIn:** [Connect With Me](https://www.linkedin.com/in/krishnendu-guria-8aa9ab33a/)
+- **Email:** krishnenduguria2206@gmail.com
+
+---
+
+Thank you for visiting my portfolio!
