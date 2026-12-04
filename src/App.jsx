@@ -9,6 +9,7 @@ import Education from "./sections/Education";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
 import MyApproach from "./components/MyApproach";
+import RatingSection from "./components/RatingSection";
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -28,6 +29,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <RatingSection />
         <MyApproach />
         <Experience />
         <Education />
